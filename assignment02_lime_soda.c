@@ -1,0 +1,3 @@
+#include <stdio.h>
+int main(){double V,ca,mg,nc,l,s;int c;printf("Volume L, Ca hardness, Mg hardness, noncarbonate hardness (mg/L as CaCO3): ");if(scanf("%lf%lf%lf%lf",&V,&ca,&mg,&nc)!=4||V<=0)return 1;l=.74*(ca+2*mg)*V/1000000;s=1.06*nc*V/1000000;printf("Ca(OH)2 %.4f kg; Na2CO3 %.4f kg; total %.4f kg\n",l,s,l+s);puts("1 Lime-soda: precipitates hardness; 2 Zeolite: exchanges for Na+; 3 Ion exchange: demineralizes.");printf("Choose method 1-3: ");scanf("%d",&c);if(c==1)puts("Lime and soda form removable CaCO3/Mg(OH)2.");else if(c==2)puts("Sodium zeolite exchanges Ca/Mg for Na; brine regenerates it.");else if(c==3)puts("Cation/anion resins remove dissolved ions.");return 0;}
+

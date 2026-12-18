@@ -1,0 +1,2 @@
+#include <stdio.h>
+int main(){double s,v,m,t,p,h,x;printf("Sample mL: ");if(scanf("%lf",&s)!=1||s<=0)return 1;printf("EDTA mL: ");scanf("%lf",&v);printf("EDTA molarity: ");scanf("%lf",&m);h=v*m*100000/s;printf("Hardness %.2f mg/L as CaCO3: %s\n",h,h<60?"soft":h<120?"moderately hard":h<180?"hard":"very hard");printf("Temporary and permanent hardness: ");scanf("%lf%lf",&t,&p);x=t+p;if(x)printf("Temporary %.2f%%; permanent %.2f%%\n",100*t/x,100*p/x);else puts("Both zero.");return 0;}

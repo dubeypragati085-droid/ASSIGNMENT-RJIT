@@ -1,0 +1,3 @@
+#include <stdio.h>
+double getvi(){double u,l,h,v;printf("Viscosities at 40 and 100 C: ");if(scanf("%lf%lf",&u,&v)!=2||u<=0||v<=0)return -999;printf("ASTM table L and H: ");if(scanf("%lf%lf",&l,&h)!=2||l==h)return -999;printf("Viscosity ratio %.3f\n",u/v);return 100*(l-u)/(l-h);}
+int main(){double a,b,f,r,c,p;a=getvi();if(a==-999)return 1;printf("Oil 1 VI %.2f\nFlash point C: ",a);scanf("%lf",&f);printf("Fire point C: ");scanf("%lf",&r);puts(r>f?"Fire point higher, as expected.":"Check fire point.");printf("Cloud and pour points C: ");scanf("%lf%lf",&c,&p);printf("Cloud %.1f; pour %.1f\nOil 2 data:\n",c,p);b=getvi();if(b==-999)return 1;printf("Oil 2 VI %.2f. %s\n",b,a>b?"Oil 1 has higher VI":b>a?"Oil 2 has higher VI":"Equal VI");return 0;}
